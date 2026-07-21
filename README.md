@@ -113,6 +113,3 @@ copxtension/
 - JSON dosyası ile dışa/içe aktarma
 - Maksimum geçmiş sayısını ayarlardan değiştirme
 
-## Lisans
-
-Bu proje için henüz lisans dosyası eklenmedi. Public GitHub reposu olarak paylaşacaksanız MIT gibi açık kaynak bir lisans eklemeyi düşünebilirsiniz.
