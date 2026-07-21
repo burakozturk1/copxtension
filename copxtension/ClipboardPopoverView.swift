@@ -16,6 +16,7 @@ struct ClipboardPopoverView: View {
                         ForEach(store.items) { item in
                             ClipboardItemRow(
                                 item: item,
+                                image: store.image(for: item),
                                 onCopy: { store.copy(item) },
                                 onDelete: { store.delete(item) }
                             )
@@ -65,10 +66,10 @@ struct ClipboardPopoverView: View {
                 .font(.system(size: 42))
                 .foregroundStyle(.secondary)
 
-            Text("Henüz metin kopyalanmadı")
+            Text("Henüz içerik kopyalanmadı")
                 .font(.headline)
 
-            Text("Kopyaladığın metinler burada lokal olarak listelenir.")
+            Text("Kopyaladığın metinler ve görseller burada lokal olarak listelenir.")
                 .font(.caption)
                 .foregroundStyle(.secondary)
                 .multilineTextAlignment(.center)

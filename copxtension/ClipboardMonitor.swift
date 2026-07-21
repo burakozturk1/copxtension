@@ -42,10 +42,36 @@ final class ClipboardMonitor {
 
         lastChangeCount = pasteboard.changeCount
 
-        guard let text = pasteboard.string(forType: .string) else {
+        if let imageData = imageDataFromPasteboard() {
+            store?.addImage(imageData)
             return
         }
 
-        store?.add(text)
+        if let text = pasteboard.string(forType: .string) {
+            store?.addText(text)
+        }
+    }
+
+    private func imageDataFromPasteboard() -> Data? {
+        let imageTypes: [NSPasteboard.PasteboardType] = [
+            .png,
+            NSPasteboard.PasteboardType("public.jpeg"),
+            .tiff
+        ]
+
+        for type in imageTypes {
+            if let data = pasteboard.data(forType: type) {
+                return data
+            }
+        }
+
+        let images = pasteboard.readObjects(forClasses: [NSImage.self]) as? [NSImage]
+
+        guard let image = images?.first,
+              let tiffData = image.tiffRepresentation else {
+            return nil
+        }
+
+        return tiffData
     }
 }
